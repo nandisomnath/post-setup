@@ -6,7 +6,7 @@ import subprocess as sp
 import utils
 
 
-def install_package(package_name):
+def dnf_install_package(package_name):
     print(f"Installing {package_name}...")
     sp.run(["dnf", "install", "-y", package_name], check=True)
 
@@ -39,9 +39,9 @@ def fedora_post_setup():
 
 
     # installing ffmpeg and codecs
-    install_package("intel-media-driver")
+    dnf_install_package("intel-media-driver")
     sp.run(["dnf", "swap", "ffmpeg-free", "ffmpeg", "--allowerasing", "-y"], check=True)
     sp.run(["dnf", "update", "@multimedia", "--setopt=install_weak_deps=False", "--exclude=PackageKit-gstreamer-plugin", "-y"], check=True)
 
     # installing vscode
-    install_package("code")
+    dnf_install_package("code")

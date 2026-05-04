@@ -45,23 +45,6 @@ def zypper_install(package_name):
     subprocess.run(command_mapping["zypper"]["install"].append(package_name), check=True)
 
 
-
-
-# running to setup vscode installation and dnf config for fedora
-def vscode_setup():
-    vscode_repo_setup = """
-    sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc &&
-    echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo > /dev/null
-    """
-    subprocess.run(vscode_repo_setup, shell=True, check=True)
-
-    print("Setting up Visual Studio Code installation...")
-    installer = Installer(package_names=["code"])
-    installer.install()
-    setup_dnf()
-
-
-
 class Installer:
 
     def update_repositories(self):
